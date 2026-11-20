@@ -519,7 +519,7 @@ const AccountOpeningForm = () => {
             </div>
             <div style={{ border: '1px solid #a2b4cd', padding: '15px', marginTop: '6px', fontSize: '10px', color: '#1e293b', lineHeight: '1.4' }}>
               <p style={{ margin: '0 0 15px 0', color: '#dc2626', fontSize: '10px', fontWeight: '700', textAlign: 'center' }}>
-                <strong>Note:</strong> We are not registered with SEBI. High-leverage trading involves significant financial risk. Please trade at your own risk. The company shall not be responsible for any profit, loss, or financial consequences arising from your trading activities.
+                <strong>Note:</strong><p>The company will pay you for any profit earned, and you will be responsible for paying any losses incurred. Please trade at your own risk. The company shall not be responsible for any profit, loss, or financial consequences arising from your trading activities.</p>
               </p>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: '20px' }}>
                 <div>
