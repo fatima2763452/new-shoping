@@ -39,7 +39,7 @@ const customerRoutes_202020 = require("./202020/routes/customerRoutes");
 const tradeRoutes_202020 = require("./202020/routes/tradeRoutes");
 
 const allowedOrigins = [
-  // "https://amazone-shopping-front.onrender.com",
+  "https://supportcare.onrender.com",
   "https://new-shop-g5i2.onrender.com",
   "http://localhost:3000",
   "http://localhost:4000",
@@ -47,7 +47,13 @@ const allowedOrigins = [
 ];
 
 app.use(cors({
-  origin: allowedOrigins,
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.onrender.com')) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true,
 }));
