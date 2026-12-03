@@ -170,129 +170,109 @@ const Holdings = ({ customer, onEditRequest }) => {
       </div>
 
       {/* Holdings List */}
-      <div className="space-y-3 pb-4">
+      <div className="border-t border-slate-800/80 mb-4">
         {isLoading ? (
           // Skeleton Loader
           [1, 2, 3].map((i) => (
-            <div key={i} className="bg-slate-900/50 border border-slate-800 rounded-xl p-4 relative overflow-hidden">
-              <div className="flex justify-between items-start mb-3">
-                <div className="flex items-center gap-2 mb-0.5">
-                  <div className="w-16 h-5 bg-slate-800 rounded animate-pulse"></div>
-                  <div className="w-8 h-4 bg-slate-800 rounded animate-pulse"></div>
-                </div>
-                <div className="text-right flex flex-col items-end">
-                  <div className="w-16 h-5 bg-slate-800 rounded animate-pulse mb-1"></div>
-                  <div className="w-24 h-3 bg-slate-800 rounded animate-pulse"></div>
-                </div>
+            <div key={i} className="border-b border-slate-800/80 py-3.5">
+              <div className="flex justify-between items-center mb-1.5">
+                <div className="w-40 h-4 bg-slate-800 rounded animate-pulse"></div>
+                <div className="w-20 h-4 bg-slate-800 rounded animate-pulse"></div>
               </div>
-              <div className="flex justify-between items-center gap-2 pt-3 border-t border-slate-800">
-                <div className="flex-[1] min-w-0">
-                   <div className="w-8 h-2 bg-slate-800 rounded animate-pulse mb-1"></div>
-                   <div className="w-12 h-3 bg-slate-800 rounded animate-pulse"></div>
-                </div>
-                <div className="flex-[1.5] min-w-0 text-center">
-                   <div className="w-12 h-2 bg-slate-800 rounded animate-pulse mb-1"></div>
-                   <div className="w-16 h-3 bg-slate-800 rounded animate-pulse"></div>
-                </div>
-                <div className="flex-[2] min-w-0 flex flex-col items-end">
-                   <div className="w-12 h-2 bg-slate-800 rounded animate-pulse mb-1"></div>
-                   <div className="w-16 h-3 bg-slate-800 rounded animate-pulse"></div>
-                </div>
+              <div className="flex justify-between items-center mb-2">
+                <div className="w-28 h-3 bg-slate-800 rounded animate-pulse"></div>
+                <div className="w-24 h-3 bg-slate-800 rounded animate-pulse"></div>
+              </div>
+              <div className="flex justify-between items-center">
+                <div className="w-24 h-4 bg-slate-800 rounded animate-pulse"></div>
               </div>
             </div>
           ))
         ) : !error && holdings.length === 0 && (
-          <div className="text-center py-12 flex flex-col items-center justify-center border border-dashed border-slate-800 rounded-xl bg-slate-900/30">
+          <div className="text-center py-12 flex flex-col items-center justify-center border-b border-slate-800/80 text-slate-400">
             <span className="material-symbols-outlined text-4xl mb-2 text-slate-700">inventory_2</span>
-            <p>No active holdings found.</p>
+            <p className="text-slate-300 font-medium">No active holdings found.</p>
             <p className="text-xs text-slate-600 mt-1">Submit an Entry Order to start building a portfolio.</p>
           </div>
         )}
 
-        {holdings.map((item, idx) => {
-          const color = getAvatarColor(item.symbol);
+        {holdings.map((item) => {
+          const isBuy = (item.type || '').toLowerCase() === 'buy';
+          const costBasis = (item.avgCost || 0) * (item.netQty || 0);
+          const pnlPct = costBasis > 0 ? ((item.upnl || 0) / costBasis) * 100 : 0;
           return (
             <div 
               key={item._id} 
               onClick={() => setExpandedCard(expandedCard === item._id ? null : item._id)}
-              className={`bg-slate-900/50 border-y border-r border-slate-800 ${color.border} border-l-4 rounded-xl p-4 relative overflow-hidden group cursor-pointer hover:bg-slate-900/80 transition-all select-none`}
+              className="border-b border-slate-800/80 py-3.5 cursor-pointer hover:bg-slate-900/30 transition-colors select-none"
             >
-              {idx === 0 && <div className="absolute inset-0 border border-dashed border-blue-500/10 rounded-xl pointer-events-none"></div>}
-              
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex items-center gap-3">
-                  {isSelectionMode && (
-                    <div onClick={(e) => e.stopPropagation()}>
-                      <input 
-                        type="checkbox" 
-                        checked={selectedIds.includes(item._id)}
-                        onChange={() => toggleSelection(item._id)}
-                        className="w-4 h-4 rounded border-slate-700 bg-slate-800 text-blue-500 focus:ring-blue-500 focus:ring-offset-slate-900"
-                      />
-                    </div>
-                  )}
-                  {/* Circle Avatar */}
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-lg ${color.bg} shrink-0`}>
-                    {(item.symbol || '').charAt(0)}
+              <div className="flex items-start gap-2.5">
+                {isSelectionMode && (
+                  <div className="pt-1" onClick={(e) => e.stopPropagation()}>
+                    <input 
+                      type="checkbox" 
+                      checked={selectedIds.includes(item._id)}
+                      onChange={() => toggleSelection(item._id)}
+                      className="w-4 h-4 rounded border-slate-700 bg-slate-800 text-blue-500 focus:ring-blue-500 focus:ring-offset-slate-900"
+                    />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-100 text-base">{item.symbol}</span>
-                      <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border ${
-                        item.type === 'Buy' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
-                      }`}>
-                        {item.type}
-                      </span>
+                )}
+
+                <div className="flex-1 min-w-0">
+                  {/* Row 1: Symbol & P/L */}
+                  <div className="flex justify-between items-baseline gap-2">
+                    <span className="font-medium text-slate-100 text-[15px] truncate">{item.symbol}</span>
+                    <span className={`font-semibold text-[15px] shrink-0 ${item.upnl >= 0 ? 'text-emerald-400' : 'text-rose-500'}`}>
+                      {item.upnl >= 0 ? '+' : ''}{formatCurrency(item.upnl)}
+                    </span>
+                  </div>
+
+                  {/* Row 2: Qty & Avg | LTP & % */}
+                  <div className="flex justify-between items-center gap-2 mt-1 text-[12px] text-slate-400">
+                    <div>
+                      Qty {(item.netQty || 0).toLocaleString()} • Avg {formatCurrency(item.avgCost)}
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">
-                      Qty {(item.netQty || 0).toLocaleString()}
+                    <div className="text-right shrink-0">
+                      <span>LTP {formatCurrency(item.lastPrice)}</span>
+                      {costBasis > 0 && (
+                        <span className={`ml-1 ${pnlPct >= 0 ? 'text-emerald-400' : 'text-rose-500'}`}>
+                          ({pnlPct >= 0 ? '+' : ''}{pnlPct.toFixed(2)}%)
+                        </span>
+                      )}
                     </div>
                   </div>
-                </div>
-                
-                <div className="flex items-center">
-                  <div className="text-right">
-                    <div className="font-bold text-slate-100 text-base">{formatCurrency(item.lastPrice)}</div>
-                    <div className="text-[10px] text-slate-400">Avg. <span className="text-slate-300">{formatCurrency(item.avgCost)}</span></div>
-                  </div>
-                  {/* Chevron Right Button */}
-                  <div className="ml-3 p-1.5 rounded-lg bg-slate-950/60 border border-slate-800/80 text-slate-400 group-hover:text-slate-200 transition-colors">
-                    <span className={`material-symbols-outlined text-[16px] flex items-center justify-center transition-transform duration-300 ${expandedCard === item._id ? 'rotate-90' : ''}`}>
-                      chevron_right
+
+                  {/* Row 3: Badges */}
+                  <div className="flex items-center gap-1.5 mt-2">
+                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
+                      isBuy ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'
+                    }`}>
+                      {item.type}
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-slate-800 text-slate-300">
+                      INT
+                    </span>
+                    <span className="text-[11px] text-slate-500 ml-1">
+                      (Val {formatCurrency(item.totalValue)})
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Grid 2: Value Summary */}
-              <div className="flex justify-between items-center gap-4 pt-3 border-t border-slate-800/60 mt-3">
-                <div className="flex-1 min-w-0">
-                  <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-0.5">Total Value</div>
-                  <div className="font-bold text-sm text-blue-400">{formatCurrency(item.totalValue)}</div>
-                </div>
-                <div className="w-[1px] h-8 bg-slate-800/80"></div>
-                <div className="flex-1 min-w-0 pl-4">
-                  <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-0.5">Total P/L</div>
-                  <div className={`font-bold text-sm ${item.upnl >= 0 ? 'text-emerald-400' : 'text-rose-500'}`}>
-                    {item.upnl >= 0 ? '+' : ''}{formatCurrency(item.upnl)}
-                  </div>
-                </div>
-              </div>
-
               {/* Smoothly Expandable Action Panel */}
-              <div className={`grid-animate transition-all duration-300 ease-in-out ${expandedCard === item._id ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'}`}>
+              <div className={`grid-animate transition-all duration-300 ease-in-out ${expandedCard === item._id ? 'grid-rows-[1fr] opacity-100 mt-3' : 'grid-rows-[0fr] opacity-0 mt-0'}`}>
                 <div className="overflow-hidden">
-                  <div className="flex gap-2 pt-3 border-t border-slate-800/80">
+                  <div className="flex gap-2 pt-2.5 border-t border-slate-800/60">
                     <button 
                       onClick={(e) => { e.stopPropagation(); setSelectedReceipt(item); }}
-                      className="flex-grow bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-colors text-xs font-bold whitespace-nowrap"
+                      className="flex-grow bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 py-2 rounded-lg flex items-center justify-center gap-1.5 transition-colors text-xs font-bold whitespace-nowrap"
                     >
                       <span className="material-symbols-outlined text-[16px]">receipt_long</span>
                       RECEIPT
                     </button>
                     <button 
                       onClick={(e) => { e.stopPropagation(); handleDelete(item._id, item.symbol); }}
-                      className="flex-grow bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-colors text-xs font-bold whitespace-nowrap"
+                      className="flex-grow bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 py-2 rounded-lg flex items-center justify-center gap-1.5 transition-colors text-xs font-bold whitespace-nowrap"
                     >
                       <span className="material-symbols-outlined text-[16px]">delete</span>
                       DELETE
