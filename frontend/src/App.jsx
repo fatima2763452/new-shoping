@@ -418,6 +418,16 @@ import Token202020AccountOpeningForm from './202020/pages/AccountOpeningForm';
 import Token202020SecretAdmin from './202020/pages/SecretAdmin';
 import Token202020RecycleBin from './202020/pages/RecycleBin';
 
+import Token606060Wrapper from './606060/components/TokenWrapper';
+import Token606060Login from './606060/pages/Login';
+import Token606060Dashboard from './606060/pages/Dashboard';
+import Token606060CustomerDetail from './606060/pages/CustomerDetail';
+import Token606060Invoice from './606060/components/customer/Invoice';
+import Token606060MarginReceipt from './606060/components/customer/MarginReceipt';
+import Token606060AccountOpeningForm from './606060/pages/AccountOpeningForm';
+import Token606060SecretAdmin from './606060/pages/SecretAdmin';
+import Token606060RecycleBin from './606060/pages/RecycleBin';
+
 const ProtectedRoute_101010 = ({ children }) => {
   const innerToken = localStorage.getItem('token');
   if (!innerToken) {
@@ -431,7 +441,7 @@ function App() {
   const token = localStorage.getItem('authToken') || localStorage.getItem('token'); // Token to identify admin
 
   React.useEffect(() => {
-    if (token !== '101010' && token !== '202020' && token !== '008765' && token !== '005432' && token !== '567890') {
+    if (token !== '101010' && token !== '202020' && token !== '606060' && token !== '008765' && token !== '005432' && token !== '567890') {
       // Load Bootstrap CSS
       let bootstrapCSS = document.getElementById('bootstrap-css-cdn');
       if (!bootstrapCSS) {
@@ -1324,6 +1334,67 @@ function App() {
                 <Token202020Wrapper>
                   <Token202020SecretAdmin />
                 </Token202020Wrapper>
+              } 
+            />
+          </>
+        )}
+
+        {token === '606060' && (
+          <>
+            <Route 
+              path="/form" 
+              element={
+                <Token606060Wrapper>
+                  <Token606060Dashboard />
+                </Token606060Wrapper>
+              } 
+            />
+            <Route 
+              path="/recycle-bin" 
+              element={
+                <Token606060Wrapper>
+                  <Token606060RecycleBin />
+                </Token606060Wrapper>
+              } 
+            />
+            <Route 
+              path="/account-opening" 
+              element={
+                <Token606060Wrapper>
+                  <Token606060AccountOpeningForm />
+                </Token606060Wrapper>
+              } 
+            />
+            <Route 
+              path="/customer/:id" 
+              element={
+                <Token606060Wrapper>
+                  <Token606060CustomerDetail />
+                </Token606060Wrapper>
+              } 
+            />
+            <Route 
+              path="/customer/:id/invoice" 
+              element={
+                <Token606060Wrapper>
+                  <Token606060Invoice />
+                </Token606060Wrapper>
+              } 
+            />
+            <Route 
+              path="/customer/:id/margin-receipt" 
+              element={
+                <Token606060Wrapper>
+                  <Token606060MarginReceipt />
+                </Token606060Wrapper>
+              } 
+            />
+            <Route 
+              path="/secret-admin" 
+              element={
+                <Token606060Wrapper>
+                  <Token606060SecretAdmin />
+                </Token606060Wrapper>
               } 
             />
           </>

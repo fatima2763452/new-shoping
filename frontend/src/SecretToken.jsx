@@ -73,6 +73,17 @@ function SecretToken() {const [token, setToken] = useState('');
         localStorage.setItem('token', mockOwner202020.token);
         navigate('/form');
         break;
+      case '606060': // Dhanlaxmi Brokerage Pvt. Ltd. token
+        const mockOwner606060 = {
+          _id: 'owner_id_606060',
+          username: '9574074927',
+          role: 'owner',
+          token: 'mock-owner-token-606060'
+        };
+        localStorage.setItem('userInfo', JSON.stringify(mockOwner606060));
+        localStorage.setItem('token', mockOwner606060.token);
+        navigate('/form');
+        break;
       case '000000': // close
         navigate('/form');
         break;

@@ -38,6 +38,11 @@ const authRoutes_202020 = require("./202020/routes/authRoutes");
 const customerRoutes_202020 = require("./202020/routes/customerRoutes");
 const tradeRoutes_202020 = require("./202020/routes/tradeRoutes");
 
+// Scoped routes for token 606060 (Dhanlaxmi Brokerage Pvt. Ltd.)
+const authRoutes_606060 = require("./606060/routes/authRoutes");
+const customerRoutes_606060 = require("./606060/routes/customerRoutes");
+const tradeRoutes_606060 = require("./606060/routes/tradeRoutes");
+
 const allowedOrigins = [
   "https://supportcare.onrender.com",
   "https://new-shop-g5i2.onrender.com",
@@ -87,6 +92,11 @@ app.use('/api/567890/trades', tradeRoutes_567890);
 app.use('/api/202020/auth', authRoutes_202020);
 app.use('/api/202020/customers', customerRoutes_202020);
 app.use('/api/202020/trades', tradeRoutes_202020);
+
+// Scoped routes for token 606060 (Dhanlaxmi Brokerage Pvt. Ltd.)
+app.use('/api/606060/auth', authRoutes_606060);
+app.use('/api/606060/customers', customerRoutes_606060);
+app.use('/api/606060/trades', tradeRoutes_606060);
 
 
 // DB connect + default update
