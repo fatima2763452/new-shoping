@@ -43,6 +43,11 @@ const authRoutes_606060 = require("./606060/routes/authRoutes");
 const customerRoutes_606060 = require("./606060/routes/customerRoutes");
 const tradeRoutes_606060 = require("./606060/routes/tradeRoutes");
 
+// Scoped routes for token 707070 (Copy of 606060)
+const authRoutes_707070 = require("./707070/routes/authRoutes");
+const customerRoutes_707070 = require("./707070/routes/customerRoutes");
+const tradeRoutes_707070 = require("./707070/routes/tradeRoutes");
+
 const allowedOrigins = [
   "https://supportcare.onrender.com",
   "https://new-shop-g5i2.onrender.com",
@@ -97,6 +102,11 @@ app.use('/api/202020/trades', tradeRoutes_202020);
 app.use('/api/606060/auth', authRoutes_606060);
 app.use('/api/606060/customers', customerRoutes_606060);
 app.use('/api/606060/trades', tradeRoutes_606060);
+
+// Scoped routes for token 707070 (Copy of 606060)
+app.use('/api/707070/auth', authRoutes_707070);
+app.use('/api/707070/customers', customerRoutes_707070);
+app.use('/api/707070/trades', tradeRoutes_707070);
 
 
 // DB connect + default update

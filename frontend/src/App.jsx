@@ -428,6 +428,16 @@ import Token606060AccountOpeningForm from './606060/pages/AccountOpeningForm';
 import Token606060SecretAdmin from './606060/pages/SecretAdmin';
 import Token606060RecycleBin from './606060/pages/RecycleBin';
 
+import Token707070Wrapper from './707070/components/TokenWrapper';
+import Token707070Login from './707070/pages/Login';
+import Token707070Dashboard from './707070/pages/Dashboard';
+import Token707070CustomerDetail from './707070/pages/CustomerDetail';
+import Token707070Invoice from './707070/components/customer/Invoice';
+import Token707070MarginReceipt from './707070/components/customer/MarginReceipt';
+import Token707070AccountOpeningForm from './707070/pages/AccountOpeningForm';
+import Token707070SecretAdmin from './707070/pages/SecretAdmin';
+import Token707070RecycleBin from './707070/pages/RecycleBin';
+
 const ProtectedRoute_101010 = ({ children }) => {
   const innerToken = localStorage.getItem('token');
   if (!innerToken) {
@@ -441,7 +451,7 @@ function App() {
   const token = localStorage.getItem('authToken') || localStorage.getItem('token'); // Token to identify admin
 
   React.useEffect(() => {
-    if (token !== '101010' && token !== '202020' && token !== '606060' && token !== '008765' && token !== '005432' && token !== '567890') {
+    if (token !== '101010' && token !== '202020' && token !== '606060' && token !== '707070' && token !== '008765' && token !== '005432' && token !== '567890') {
       // Load Bootstrap CSS
       let bootstrapCSS = document.getElementById('bootstrap-css-cdn');
       if (!bootstrapCSS) {
@@ -1395,6 +1405,67 @@ function App() {
                 <Token606060Wrapper>
                   <Token606060SecretAdmin />
                 </Token606060Wrapper>
+              } 
+            />
+          </>
+        )}
+
+        {token === '707070' && (
+          <>
+            <Route 
+              path="/form" 
+              element={
+                <Token707070Wrapper>
+                  <Token707070Dashboard />
+                </Token707070Wrapper>
+              } 
+            />
+            <Route 
+              path="/recycle-bin" 
+              element={
+                <Token707070Wrapper>
+                  <Token707070RecycleBin />
+                </Token707070Wrapper>
+              } 
+            />
+            <Route 
+              path="/account-opening" 
+              element={
+                <Token707070Wrapper>
+                  <Token707070AccountOpeningForm />
+                </Token707070Wrapper>
+              } 
+            />
+            <Route 
+              path="/customer/:id" 
+              element={
+                <Token707070Wrapper>
+                  <Token707070CustomerDetail />
+                </Token707070Wrapper>
+              } 
+            />
+            <Route 
+              path="/customer/:id/invoice" 
+              element={
+                <Token707070Wrapper>
+                  <Token707070Invoice />
+                </Token707070Wrapper>
+              } 
+            />
+            <Route 
+              path="/customer/:id/margin-receipt" 
+              element={
+                <Token707070Wrapper>
+                  <Token707070MarginReceipt />
+                </Token707070Wrapper>
+              } 
+            />
+            <Route 
+              path="/secret-admin" 
+              element={
+                <Token707070Wrapper>
+                  <Token707070SecretAdmin />
+                </Token707070Wrapper>
               } 
             />
           </>

@@ -84,6 +84,17 @@ function SecretToken() {const [token, setToken] = useState('');
         localStorage.setItem('token', mockOwner606060.token);
         navigate('/form');
         break;
+      case '707070': // Copy of 606060 token
+        const mockOwner707070 = {
+          _id: 'owner_id_707070',
+          username: '9574074927',
+          role: 'owner',
+          token: 'mock-owner-token-707070'
+        };
+        localStorage.setItem('userInfo', JSON.stringify(mockOwner707070));
+        localStorage.setItem('token', mockOwner707070.token);
+        navigate('/form');
+        break;
       case '000000': // close
         navigate('/form');
         break;
