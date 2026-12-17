@@ -89,12 +89,12 @@ const WeeklyRecords = ({ customer, onEditRequest }) => {
   };
 
   const formatCurrency = (val) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(val);
-  
+
   const totalRealisedPnl = exits.reduce((sum, item) => sum + (item.realizedPnl || 0), 0);
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 relative">
-      
+
       {/* Toast Notification */}
       {toast && (
         <div className={`fixed top-4 right-4 z-[200] flex items-center gap-2 px-4 py-3 rounded-lg shadow-lg border animate-in slide-in-from-top-2 fade-in ${toast.type === 'error' ? 'bg-rose-950/90 border-rose-900/50 text-rose-200' : 'bg-emerald-950/90 border-emerald-900/50 text-emerald-200'}`}>
@@ -102,14 +102,14 @@ const WeeklyRecords = ({ customer, onEditRequest }) => {
           <span className="text-sm font-bold">{toast.message}</span>
         </div>
       )}
-      
+
       {/* Sticky Top Section */}
       <div className="sticky top-[-16px] pt-4 bg-slate-950 z-20 pb-2 mb-2">
         {/* Total Realised P/L Card */}
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 relative overflow-hidden">
           {/* Faint history icon in background */}
           <span className="material-symbols-outlined absolute right-[-10px] top-4 text-[80px] text-slate-800/30 rotate-[-10deg] pointer-events-none">history</span>
-          
+
           <div className="relative z-10 flex justify-between items-start">
             <div>
               <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total Realised P/L (INR)</h3>
@@ -124,14 +124,14 @@ const WeeklyRecords = ({ customer, onEditRequest }) => {
             </div>
 
             <div className="flex flex-col gap-2 shrink-0">
-              <button 
+              <button
                 onClick={() => navigate(`/customer/${customer._id}/invoice`)}
                 className="bg-blue-600 hover:bg-blue-500 text-white px-1.5 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 shadow-lg shadow-blue-900/20 justify-center"
               >
                 <span className="material-symbols-outlined text-[16px]">receipt_long</span>
                 INVOICE
               </button>
-              <button 
+              <button
                 onClick={() => navigate(`/customer/${customer._id}/margin-receipt`)}
                 className="bg-[#00B050] hover:bg-[#009040] text-white px-1.5 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 shadow-lg shadow-green-900/20 justify-center"
               >
@@ -153,8 +153,8 @@ const WeeklyRecords = ({ customer, onEditRequest }) => {
               <>
                 {exits.length > 0 && (
                   <label className="flex items-center gap-1.5 cursor-pointer text-[10px] font-bold text-slate-400 hover:text-slate-200">
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       checked={selectedIds.length === exits.length && exits.length > 0}
                       onChange={toggleSelectAll}
                       className="w-3.5 h-3.5 rounded border-slate-700 bg-slate-800 text-blue-500 focus:ring-blue-500 focus:ring-offset-slate-900"
@@ -180,12 +180,12 @@ const WeeklyRecords = ({ customer, onEditRequest }) => {
                   <span className="material-symbols-outlined text-[16px]">checklist</span>
                   SELECT
                 </button>
-             
+
               </>
             )}
           </div>
         </div>
-        
+
         {/* Fading bottom edge for sticky header */}
         <div className="absolute bottom-[-16px] left-0 w-full h-4 bg-gradient-to-b from-slate-950 to-transparent pointer-events-none"></div>
       </div>
@@ -222,16 +222,16 @@ const WeeklyRecords = ({ customer, onEditRequest }) => {
           const costBasis = (item.price || 0) * (item.quantity || 0);
           const pnlPct = costBasis > 0 ? ((item.realizedPnl || 0) / costBasis) * 100 : 0;
           return (
-            <div 
-              key={item._id} 
+            <div
+              key={item._id}
               onClick={() => setExpandedCard(expandedCard === item._id ? null : item._id)}
               className="border-b border-slate-800/80 py-3.5 cursor-pointer hover:bg-slate-900/30 transition-colors select-none"
             >
               <div className="flex items-start gap-2.5">
                 {isSelectionMode && (
                   <div className="pt-1" onClick={(e) => e.stopPropagation()}>
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       checked={selectedIds.includes(item._id)}
                       onChange={() => toggleSelection(item._id)}
                       className="w-4 h-4 rounded border-slate-700 bg-slate-800 text-blue-500 focus:ring-blue-500 focus:ring-offset-slate-900"
@@ -265,13 +265,8 @@ const WeeklyRecords = ({ customer, onEditRequest }) => {
 
                   {/* Row 3: Badges */}
                   <div className="flex items-center gap-1.5 mt-2">
-                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
-                      isBuy ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'
-                    }`}>
-                      {(item.action || 'TRADE').toUpperCase()}
-                    </span>
                     <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-slate-800 text-slate-300">
-                      INT
+                      {(item.tradeType || 'INTRADAY').toUpperCase() === 'DELIVERY' ? 'DEL' : 'INT'}
                     </span>
                     <span className="text-[11px] text-slate-500 ml-1">
                       (Val {formatCurrency(item.estimatedTotal)})
@@ -284,14 +279,14 @@ const WeeklyRecords = ({ customer, onEditRequest }) => {
               <div className={`grid-animate transition-all duration-300 ease-in-out ${expandedCard === item._id ? 'grid-rows-[1fr] opacity-100 mt-3' : 'grid-rows-[0fr] opacity-0 mt-0'}`}>
                 <div className="overflow-hidden">
                   <div className="flex gap-2 pt-2.5 border-t border-slate-800/60">
-                    <button 
+                    <button
                       onClick={(e) => { e.stopPropagation(); setSelectedReceipt(item); }}
                       className="flex-grow bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 py-2 rounded-lg flex items-center justify-center gap-1.5 transition-colors text-xs font-bold whitespace-nowrap"
                     >
                       <span className="material-symbols-outlined text-[16px]">receipt_long</span>
                       RECEIPT
                     </button>
-                    <button 
+                    <button
                       onClick={(e) => { e.stopPropagation(); handleDelete(item._id); }}
                       className="flex-grow bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 py-2 rounded-lg flex items-center justify-center gap-1.5 transition-colors text-xs font-bold whitespace-nowrap"
                     >
@@ -308,7 +303,7 @@ const WeeklyRecords = ({ customer, onEditRequest }) => {
 
       {/* Fullscreen Receipt Overlay */}
       {selectedReceipt && (
-        <TradeReceipt 
+        <TradeReceipt
           trade={selectedReceipt}
           customer={customer}
           type="exit"

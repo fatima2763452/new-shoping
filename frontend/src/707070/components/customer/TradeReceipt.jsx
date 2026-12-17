@@ -73,6 +73,9 @@ const TradeReceipt = ({ trade, customer, type, onClose, onEdit }) => {
         if (node.tagName === 'LINK' && node.rel === 'stylesheet') {
           return false;
         }
+        if (node.dataset && node.dataset.pdfHide === 'true') {
+          return false;
+        }
         return true;
       };
 
@@ -362,7 +365,7 @@ const TradeReceipt = ({ trade, customer, type, onClose, onEdit }) => {
                   }`}>
                     NET POSITION
                   </span>
-                  <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                  <span data-pdf-hide="true" className={`px-2 py-0.5 rounded text-[9px] font-bold ${
                     isBuy 
                       ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' 
                       : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
@@ -422,7 +425,7 @@ const TradeReceipt = ({ trade, customer, type, onClose, onEdit }) => {
 
                   {/* Trade Type */}
                   {productType && (
-                    <div>
+                    <div data-pdf-hide="true">
                       <span className={`text-[10px] font-medium block mb-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Trade Type</span>
                       <span className={`text-xs font-bold inline-block px-1.5 py-0.5 rounded ${
                         isBuy 
